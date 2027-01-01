@@ -1,6 +1,7 @@
 """Publish reviewed launcher settings over the current public payload."""
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -73,7 +74,26 @@ def stage(previous, revision, when, settings, old_library):
     return json_bytes(manifest), payloads
 
 
+def preview_publisher(repository):
+    """Check local prerequisites before upload. CI verifies the catalog in a separate job."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return lambda digest: None
+    override = os.environ.get("LANMINECRAFT_ROOT")
+    root = Path(override).resolve() if override else next(
+        (p.parent for p in Path(__file__).resolve().parents if p.name == "LocalSources"), None)
+    if root is None or not (root / "tools/catalog_previews.py").is_file():
+        raise RuntimeError("Set LANMINECRAFT_ROOT to the launcher checkout containing tools/catalog_previews.py")
+
+    def publish_preview(digest):
+        subprocess.run([sys.executable, "-B", str(root / "tools/catalog_previews.py"),
+                        "--publish", "--repo", repository.split("/")[-1],
+                        "--expected-sha256", digest], cwd=root, check=True)
+
+    return publish_preview
+
+
 def publish():
+    sync = preview_publisher(REPO)
     revision = command("git", "rev-parse", "HEAD")
     when = command("git", "show", "-s", "--format=%cI", revision)
     previous = download("pack-manifest.json")
@@ -89,6 +109,7 @@ def publish():
     settings = {PRESET: OUTPUT.read_bytes(), OPTIONS: apply_setting(author_options, required)}
     if base == revision and all({"path": path, **pin(data)} in manifest["files"]
                                 for path, data in settings.items()):
+        sync(pin(previous)["sha256"])
         print("Launcher settings already published")
         return
     result, assets = stage(previous, revision, when, settings, download(manifest["library"]["name"]))
@@ -118,6 +139,7 @@ def publish():
         command("gh", "release", "upload", "pack-latest", str(path), "--clobber", "-R", REPO)
     for attempt in range(6):
         if download("pack-manifest.json") == result:
+            sync(pin(result)["sha256"])
             print("Published", revision, {path: pin(data) for path, data in settings.items()})
             return
         time.sleep(5)
