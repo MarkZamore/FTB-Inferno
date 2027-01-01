@@ -1298,8 +1298,8 @@
     {
       "id": "rgp_client",
       "name": "Rocket Game Platform Client",
-      "source": "mods/rgp-client-2.0.7+mc18.2-lexforge.jar",
-      "version": "2.0.7+mc18.2-lexforge"
+      "source": "mods/rgp-client-3.0.0+mc18.2-lexforge.jar",
+      "version": "3.0.0+mc18.2-lexforge"
     },
     {
       "id": "rhino",
@@ -1884,7 +1884,7 @@
     "mods/reliquary-1.18.2-2.0.19.1161.jar": "415a1089ae7bc21397e3fffc160c00e4e2519214092dbff43f248827be338d7a",
     "mods/rftoolsbase-1.18-3.0.12.jar": "bf3bc751aa624a0ac8a7d0e850fb95e2a59fa53a7f9fab327da2ddd2e61f2faf",
     "mods/rftoolsbuilder-1.18-4.1.4.jar": "706d2b3c243a8f1776bb391123405dc53878e4bba5848ffde6ae52146385b508",
-    "mods/rgp-client-2.0.7+mc18.2-lexforge.jar": "c690016d66bff27ade6d6d562e9b05124f52d5eac1a96cbc07efa7274740917e",
+    "mods/rgp-client-3.0.0+mc18.2-lexforge.jar": "f93d2184883ab08f88d9ba6b51d7a1afb378a17277fced5cf61ba26719cce3bc",
     "mods/rhino-forge-1802.2.1-build.255.jar": "72c08867dabd2bb863753b4ac4afb0fbb08931ac51f5241b044fa51d0236f4f2",
     "mods/rsgauges-1.18.2-1.2.18.jar": "a147e85a75271fbce6267e5affd49f1a2326c8f1f79424e3efe5d30d8f076af4",
     "mods/selene-1.18.2-1.17.17.jar": "b06590edf24f91d655bb59f585950c11ef8c72c798b7d40dc6a4c16fbf2603a3",
@@ -1921,5 +1921,5 @@
     "mods/woodenhopper-1.18.1-1.2.2.1.jar": "2b40684611ff0e94e20510a00180f89d23f18377a07ec861d6f5dfd19e2810bf",
     "mods/wyml-forge-1.18.2-1.1.4.jar": "13f53dd73a16c9beddbd47aa1e1bcc83450a0741ff39347fdbab993a34e27050"
   },
-  "upstreamLockSha256": "ea22fe14c8901ff250d98ed89e14e600aea4f894f888f690e1f675512517a576"
+  "upstreamLockSha256": "ddb174bbe8f2330c5c6a6e7a61f2049107c918d4fb3d7a68e4a177c2c10b2d12"
 }

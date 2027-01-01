@@ -1,5 +1,5 @@
 {
-  "authorArchiveSha256": "2f2a0fcc62cd204f529c0ed7c2b8e342746dfe7e9a1077fa76983497941d8344",
+  "authorArchiveSha256": "fd9895caf5999354a87790734dcf0b7e589405b9645486e532d52391b934eae1",
   "individuallyVerified": {
     "flywheel": {
       "jarJarCoordinate": "com.jozufozu.flywheel:flywheel-forge-1.18.2",
@@ -31,11 +31,11 @@
     },
     "rgp_client": {
       "declaredWebsite": "https://rocketplatform.net/",
-      "ftbReleaseFileId": 874253930,
-      "nativeVersion": "2.0.7+mc18.2-lexforge",
-      "path": "mods/rgp-client-2.0.7+mc18.2-lexforge.jar",
+      "ftbReleaseFileId": 4073432904,
+      "nativeVersion": "3.0.0+mc18.2-lexforge",
+      "path": "mods/rgp-client-3.0.0+mc18.2-lexforge.jar",
       "reason": "The client-only author override declares the Rocket Platform company homepage, which has no download for this mod. FTB release API records the exact size and SHA256 without a CurseForge project.",
-      "sourceSha256": "c690016d66bff27ade6d6d562e9b05124f52d5eac1a96cbc07efa7274740917e",
+      "sourceSha256": "f93d2184883ab08f88d9ba6b51d7a1afb378a17277fced5cf61ba26719cce3bc",
       "websiteUrl": "https://feed-the-beast.com/modpacks/99-modpack/versions"
     }
   },
@@ -45,7 +45,7 @@
       "e4steam": {
         "path": "mods/e4steam-forge-mc1.18.2-1.20.2-v0.3.4-lanmc-native-ui.2.jar",
         "reason": "launcher-managed Steam component",
-        "sha256": "3f397fc193f14d3c543b5ef9b4613bc149a21ca8e14bd93c39de3d1bc6f9553c",
+        "sha256": "6739b9feec81bc49e77bcb3e7e5ed58edec37ef50c64c5a3d88d432ee29bf179",
         "version": "0.3.4"
       },
       "forge": {
@@ -57,22 +57,22 @@
         "version": "1.18.2"
       }
     },
-    "gitBlobSha256": "72983904645f355c7d9d7fd968b7fbd73bbf2bc3b279e24e6e8fa27b08e13590",
+    "gitBlobSha256": "50f58eb8254bfcbb7d179fbe7f6f5e2c6b80c46287f5cb94addcc4c26eecebb5",
     "loadedAuthorModCount": 274,
     "nativeModCount": 277,
-    "observedLockLineEndings": "CRLF. The checked-in LF lock contains the same parsed JSON and exact per-file hashes.",
-    "observedLockSha256": "75846e41c23e4cab6fbe2d49afd8ab02ecc483d17bdeb09a905cc3aed6d9dfa7",
-    "path": "tools/qa-native-steam.json"
+    "observedLockLineEndings": "LF",
+    "observedLockSha256": "ddb174bbe8f2330c5c6a6e7a61f2049107c918d4fb3d7a68e4a177c2c10b2d12",
+    "path": "tools/qa-native-1.12.1.json"
   },
   "officialCurseForgeProjectRecords": {
     "loadedModCount": 270,
     "method": "Match native IDs to a unique top-level declaration in the exact locked JAR. Resolve its locked CurseForge project ID through FTB public project metadata. The author resource-pack file is not a mod.",
     "normalizedCacheSha256": "3f2d2a8be32488ff6913e0b8928ea23736f5ed8ee2ad8446a8511a137047a9bc",
-    "packVersionEndpoint": "https://api.feed-the-beast.com/v1/modpacks/public/modpack/99/100318",
+    "packVersionEndpoint": "https://api.feed-the-beast.com/v1/modpacks/public/modpack/99/100636",
     "projectCount": 266,
     "projectEndpointTemplate": "https://api.modpacks.ch/public/curseforge/{projectId}"
   },
-  "packVersion": "1.12.0",
+  "packVersion": "1.12.1",
   "schemaVersion": 1,
-  "upstreamLockSha256": "ea22fe14c8901ff250d98ed89e14e600aea4f894f888f690e1f675512517a576"
+  "upstreamLockSha256": "ddb174bbe8f2330c5c6a6e7a61f2049107c918d4fb3d7a68e4a177c2c10b2d12"
 }

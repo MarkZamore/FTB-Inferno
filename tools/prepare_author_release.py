@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 from zipfile import ZipFile
 
 from stage_shader_update import archive, match, pin
@@ -52,7 +53,7 @@ def verify(manifest, read_asset, expected):
         raise ValueError("Prepared release lost the required multiplayer setting")
 
 
-def apply_release(output, required):
+def apply_release(output, required, extras=None):
     path = output / MANIFEST
     manifest = json.loads(path.read_bytes())
     if (manifest["minecraftVersion"], manifest["loader"]) != PLATFORM:
@@ -82,6 +83,12 @@ def apply_release(output, required):
         author = contents.pop(OPTIONS)
         if contents:
             add("author-launcher", contents)
+
+    for relative, data in (extras or {}).items():
+        if relative.casefold() in {name.casefold() for name in files}:
+            raise ValueError(f"Review new author file before adding {relative}")
+        add(Path(relative).stem, {relative: data})
+        files[relative] = {"path": relative, **pin(data)}
 
     expected = apply_setting(author, required)
     add("options-default", {OPTIONS: expected})
@@ -123,7 +130,23 @@ def main():
              "--revision", args.revision, "--id", "minecraft-12"],
             check=True,
         )
-        sha256 = apply_release(candidate, required)
+        def committed_bytes(name):
+            return subprocess.check_output(["git", "-C", str(PACK), "cat-file", "blob", f"{args.revision}:{name}"])
+
+        preset = "launcher/controls-preset.txt"
+        extras = {preset: committed_bytes(preset)}
+        if extras[preset] != (PACK / preset).read_bytes():
+            raise ValueError("Preset differs from the release commit")
+        subprocess.run([sys.executable, "-B", str(PACK / "tools/keybinds/check_preset.py")], check=True)
+        for row in json.loads(committed_bytes("tools/shaders-lock.json"))["files"]:
+            path = row["path"]
+            if not re.fullmatch(r"shaderpacks/[a-zA-Z0-9_.-]+\.zip", path) or path in extras:
+                raise ValueError(f"Invalid shader path: {path}")
+            if not row["source"].startswith("https://cdn.modrinth.com/data/"):
+                raise ValueError("Review shader source")
+            with urlopen(row["source"], timeout=60) as response:
+                extras[path] = match(response.read(row["sizeBytes"] + 1), row)
+        sha256 = apply_release(candidate, required, extras)
         candidate.rename(args.output)
     print(OPTIONS, sha256)
 

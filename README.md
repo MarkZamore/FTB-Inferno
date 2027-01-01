@@ -1,12 +1,12 @@
 # FTB Inferno
 
-Подготовка сборки 1.12.0 для LANMinecraft. [Авторский клиентский выпуск](https://www.curseforge.com/minecraft/modpacks/ftb-inferno/files/8084377)
+Подготовка сборки 1.12.1 для LANMinecraft. [Авторский клиентский выпуск](https://www.curseforge.com/minecraft/modpacks/ftb-inferno/files/9807718)
 
 `tools/upstream-client-lock.json` фиксирует SHA256 и размер оригинального ZIP, ссылки на официальный источник, записи зависимостей и SHA256 файлов внутри авторских overrides. Minecraft и загрузчик взяты из оригинального манифеста. Java в `portable-pack.json` соответствует выбору текущего лаунчера для этой версии Minecraft и проверяется при запуске.
 
 ## Восстановление авторского клиента
 
-Закреплённый авторский клиент CurseForge использует project ID 1091248 и file ID 8084377.
+Закреплённый авторский клиент CurseForge использует project ID 1091248 и file ID 9807718.
 Для подготовки текущего кандидата из корня LANMinecraft запустите:
 
 ```powershell
@@ -61,4 +61,4 @@ python -B LocalSources/FTB-Inferno/tools/questbook/build.py review-update $candi
 python -B LocalSources/FTB-Inferno/tools/prepare_author_release.py --launcher-source . --stage $stage --output $release --revision $revision
 ```
 
-Этот инструмент вызывает штатную проверку CurseForge и добавляет обязательную настройку до выдачи готового выпуска. Если автор добавит собственный `launcher/options-default.txt`, инструмент меняет в нём только значение `skipMultiplayerWarning`. Другие файлы настроек автора остаются байт в байт. Проверка перед публикацией сверяет запись манифеста и содержимое архива. Workflow остаётся способом обновить пресет или опубликовать его после полного авторского выпуска.
+Полный выпуск включает пресет из той же ревизии и оба шейдерпака из `tools/shaders-lock.json` вместе с авторским r5.4. Этот инструмент вызывает штатную проверку CurseForge и добавляет обязательную настройку до выдачи готового выпуска. Если автор добавит собственный `launcher/options-default.txt`, инструмент меняет в нём только значение `skipMultiplayerWarning`. Другие файлы настроек автора остаются байт в байт. Проверка перед публикацией сверяет запись манифеста и содержимое архива. Workflow остаётся способом обновить пресет или опубликовать его после полного авторского выпуска.

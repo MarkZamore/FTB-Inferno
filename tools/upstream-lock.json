@@ -1,13 +1,13 @@
 {
   "client": {
-    "fileId": 8084377,
-    "fileName": "ftb-inferno-1.12.0.zip",
-    "metadataUrl": "https://www.curseforge.com/api/v1/mods/1091248/files/8084377",
+    "fileId": 9807718,
+    "fileName": "FTB-Inferno-1.12.1.zip",
+    "metadataUrl": "https://www.curseforge.com/api/v1/mods/1091248/files/9807718",
     "originHashes": {},
     "projectId": 1091248,
-    "sha256": "2f2a0fcc62cd204f529c0ed7c2b8e342746dfe7e9a1077fa76983497941d8344",
-    "sizeBytes": 71054613,
-    "sourceUrl": "https://www.curseforge.com/api/v1/mods/1091248/files/8084377/download"
+    "sha256": "fd9895caf5999354a87790734dcf0b7e589405b9645486e532d52391b934eae1",
+    "sizeBytes": 70276942,
+    "sourceUrl": "https://www.curseforge.com/api/v1/mods/1091248/files/9807718/download"
   },
   "declaredDependencies": [
     {
@@ -1238,6 +1238,11 @@
     {
       "fileId": 4066820,
       "projectId": 626839,
+      "required": true
+    },
+    {
+      "fileId": 6137620,
+      "projectId": 627557,
       "required": true
     },
     {
@@ -4309,6 +4314,18 @@
       "sourceUrl": "https://www.curseforge.com/api/v1/mods/626839/files/4066820/download"
     },
     {
+      "fileId": 6137620,
+      "fileName": "ComplementaryReimagined_r5.4.zip",
+      "metadataUrl": "https://www.curseforge.com/api/v1/mods/627557/files/6137620",
+      "originHashes": {},
+      "path": "shaderpacks/ComplementaryReimagined_r5.4.zip",
+      "projectId": 627557,
+      "required": true,
+      "sha256": "13af6c439ef8651916b18d2d658f134b07ce3c2e835d23d37d5d24c5d43284de",
+      "sizeBytes": 452405,
+      "sourceUrl": "https://www.curseforge.com/api/v1/mods/627557/files/6137620/download"
+    },
+    {
       "fileId": 3926965,
       "fileName": "fetransformer-1.18.2-1.1.2.jar",
       "metadataUrl": "https://www.curseforge.com/api/v1/mods/628720/files/3926965",
@@ -4562,12 +4579,6 @@
     }
   ],
   "overrides": [
-    {
-      "archivePath": "overrides/.DS_Store",
-      "path": ".DS_Store",
-      "sha256": "1d73d2cd26b36b2fc56b1695ded0a3726529013f45420c1ead575d7a1597e423",
-      "sizeBytes": 8196
-    },
     {
       "archivePath": "overrides/config/EnderStorage.cfg",
       "path": "config/EnderStorage.cfg",
@@ -7549,12 +7560,6 @@
       "path": "config/mcjtylib-client.toml",
       "sha256": "c67b58b8a4feec2e100ea7094f53ed7d84df6a768d14b5697bf0dface831b120",
       "sizeBytes": 5619
-    },
-    {
-      "archivePath": "overrides/config/metadata.json",
-      "path": "config/metadata.json",
-      "sha256": "76f4834e99792e1f1979878ddd2d2789fa5168f1d5e658fc61e1e18fbfea21e1",
-      "sizeBytes": 167
     },
     {
       "archivePath": "overrides/config/milk_of_magnesium.toml",
@@ -26595,10 +26600,10 @@
       "sizeBytes": 50486
     },
     {
-      "archivePath": "overrides/mods/rgp-client-2.0.7+mc18.2-lexforge.jar",
-      "path": "mods/rgp-client-2.0.7+mc18.2-lexforge.jar",
-      "sha256": "c690016d66bff27ade6d6d562e9b05124f52d5eac1a96cbc07efa7274740917e",
-      "sizeBytes": 7279340
+      "archivePath": "overrides/mods/rgp-client-3.0.0+mc18.2-lexforge.jar",
+      "path": "mods/rgp-client-3.0.0+mc18.2-lexforge.jar",
+      "sha256": "f93d2184883ab08f88d9ba6b51d7a1afb378a17277fced5cf61ba26719cce3bc",
+      "sizeBytes": 7294677
     },
     {
       "archivePath": "overrides/resourcepacks/Copper Legacy Pack.zip",
@@ -26609,8 +26614,8 @@
     {
       "archivePath": "overrides/resourcepacks/Infernal Resources.zip",
       "path": "resourcepacks/Infernal Resources.zip",
-      "sha256": "3e2cae1d26f57fa1136d42c451f769e006fcc8db44b62159d0531844bf9a176e",
-      "sizeBytes": 28011
+      "sha256": "4c9478803102ff52313daaf118272eccd3a44c25d7023e42e5310d706666972d",
+      "sizeBytes": 27836
     },
     {
       "archivePath": "overrides/resourcepacks/Quark Programmer Art.zip",
@@ -29133,12 +29138,6 @@
       "sizeBytes": 27189
     },
     {
-      "archivePath": "overrides/shaderpacks/ComplementaryReimagined_r5.4.zip",
-      "path": "shaderpacks/ComplementaryReimagined_r5.4.zip",
-      "sha256": "13af6c439ef8651916b18d2d658f134b07ce3c2e835d23d37d5d24c5d43284de",
-      "sizeBytes": 452405
-    },
-    {
       "archivePath": "overrides/shaderpacks/_0EuphoriaPatches_ErrorShader/shaders/composite.fsh",
       "path": "shaderpacks/_0EuphoriaPatches_ErrorShader/shaders/composite.fsh",
       "sha256": "0afb6e95054724c977c94e1ae6785559e4ea8cea678bc6a733feb216c876210f",
@@ -30796,7 +30795,7 @@
     },
     "minecraftVersion": "1.18.2",
     "name": "FTB Inferno",
-    "version": "1.12.0"
+    "version": "1.12.1"
   },
   "schemaVersion": 1,
   "status": "complete"
